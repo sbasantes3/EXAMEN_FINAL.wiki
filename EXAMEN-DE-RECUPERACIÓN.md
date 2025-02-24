@@ -46,6 +46,8 @@ Editar el archivo principal de configuración:
 
 Modificando las siguientes líneas para permitir consultas de red local:
 
+Asignando ip´s.
+
 
 ![named-conf](https://github.com/user-attachments/assets/d0a3b5a0-be82-4abc-8603-8e15e005110a)
 
@@ -55,7 +57,9 @@ Modificando las siguientes líneas para permitir consultas de red local:
 
 * Crear Dominio:
 
-Edita /etc/named.conf y añadir al final:
+Y asignar ip´s para subdominios:
+
+
 
 ![config-1](https://github.com/user-attachments/assets/3e593500-c946-47c1-b503-0d596717cfda)
 
@@ -99,10 +103,13 @@ Conexión con el servidor:
 ![conexionservidor](https://github.com/user-attachments/assets/fee40777-3c10-414a-8f53-dd306611125b)
 
 CMD → Windows → Cliente
-Conexión Servidor
+
+Conexión Servidor:
 
 
 ![ns1](https://github.com/user-attachments/assets/bec4c1c2-35c6-49ed-80a6-9d8cebb2951d)
+
+Conexión Sub_Dominio:
 
 
 ![ns2](https://github.com/user-attachments/assets/f341b82d-7685-4c9c-8624-3da3c463e487)
