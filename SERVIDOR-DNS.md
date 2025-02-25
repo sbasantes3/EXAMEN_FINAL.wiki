@@ -57,27 +57,8 @@ Instalamos y configuramos un servidor DNS para resolver un dominio local.
 
 * Contenido que debería tener el archivo /etc/sysconfig/network-scripts/ifcfg-enp0s3:
 
-`TYPE=Ethernet`
+![arch](https://github.com/user-attachments/assets/f7412393-7a8a-4464-a3f5-ab8413ad3a38)
 
-`BOOTPROTO=none`
-
-`NAME=enp0s3`
-
-`DEVICE=enp0s3`
-
-`ONBOOT=yes`
-
-`IPADDR=192.168.18.83`
-
-`PREFIX=24`
-
-`GATEWAY=192.168.18.1`
-
-`DNS1=192.168.18.83`
-
-`DNS2=8.8.8.8`
-
-`DOMAIN=sistemasnida.es`
 
 * Después de haber editado el editado el archivo, ejecutar el siguiente comando:
 
@@ -87,7 +68,7 @@ Instalamos y configuramos un servidor DNS para resolver un dominio local.
 
 `sudo nano /etc/NetworkManager/NetworkManager.conf`
 
-Contenido que debería tener el archivo:
+* Contenido que debería tener el archivo:
 
 `[main]`
 
@@ -101,19 +82,46 @@ Contenido que debería tener el archivo:
 
 `sudo nano /etc/resolv.conf`
 
+![resolv conf](https://github.com/user-attachments/assets/1b789b20-d64e-4ca6-a45e-2539b642d6bd)
 
- * Configurar BIND:
+* Después de haber editado el editado el archivo /etc/resolv.conf:
 
-Editar el archivo principal de configuración:
+`sudo systemctl restart NetworkManager`
+
+* Editar el archivo /etc/nsswitch.conf:
+
+`sudo nano /etc/nsswitch.conf`
+
+Contenido que debería tener el archivo:
+
+![arch2](https://github.com/user-attachments/assets/86db110f-2802-4a42-a68e-e49fee5c1e2e)
+
+* Después de haber editado el editado el archivo /etc/nsswitch.conf:
+
+`sudo systemctl restart NetworkManager`
+
+
+* Editar el archivo principal de configuración:
 
 `sudo nano /etc/named.conf`
 
-Modificando las siguientes líneas para permitir consultas de red local:
 
-Asignando ip´s.
+
+* Modificando las siguientes líneas para permitir consultas de red local:
+
 
 ![2do](https://github.com/user-attachments/assets/26342048-6b58-48fe-95cf-ebf9899c77e3)
 
+![22](https://github.com/user-attachments/assets/78324e19-e07a-4e5b-9271-84d75361da81)
+  
+
+* Crear y editar el archivo /var/named/db.10.168.192:
+
+
+![3ero](https://github.com/user-attachments/assets/a1fb0636-886c-4e70-bba4-347a583ffbe1)
+
+
+Después de haber editado el editado el archivo /var/named/db.
 
 * Crear el archivo de Dominio
 
@@ -126,65 +134,38 @@ Y asignar ip´s para subdominios:
 
 ![1ero](https://github.com/user-attachments/assets/bdb5d638-f156-4504-adbe-ba12d4f0b93e)
 
-![22](https://github.com/user-attachments/assets/78324e19-e07a-4e5b-9271-84d75361da81)
+
+* Crear el archivo y editar el archivo /var/named/db.sistemasnida.es:
 
 
-Editar el archivo /var/named/db.20.168.192:
+`sudo nano /var/named/db.sistemasnida.es`
+
+* Contenido que debería tener el archivo:
+
+
+![arch3](https://github.com/user-attachments/assets/cc957da5-cad5-45c3-b567-cf63fea8fed0)
+
+
+* Después de haber editado el editado el archivo /var/named/db.sistemasnida.es ejecutar:
+
+
+`sudo systemctl restart named`
+
+
+* Editar el archivo /var/named/db.20.168.192:
+
+
+`sudo systemctl restart named`
 
 
 ![3ero](https://github.com/user-attachments/assets/be55b985-fdea-4279-b263-f9e952541685)
 
 
+* Después de haber editado el editado el archivo /var/named/db.20.168.192 ejecutar:
 
-* Asignar permisos correctos:
-
-`sudo chown named:named /var/named/es-operativos.com.zone`
-
-`sudo chmod 640 /var/named/es-operativos.com.zone`
-
-* Reiniciar y probar el servicio:
 
 `sudo systemctl restart named`
 
-`sudo systemctl status named`
-
-* Abrir el firewall para permitir consultas DNS:
-
-`sudo firewall-cmd --add-service=dns --permanent`
-
-`sudo firewall-cmd --reload`
-
-* Probar la configuración:
-
-En el Servidor:
-
-![enservidor](https://github.com/user-attachments/assets/701c6484-8f5f-4e1f-9088-613278e45d32)
-
-Subdominio:
-
-![SUBBB](https://github.com/user-attachments/assets/8d35b590-09a7-407f-957e-1e8cad431a72)
 
 
-WINDOWS → CLIENTE
 
-Otro dispositivo dentro de la misma RED:
-
-
-![mred](https://github.com/user-attachments/assets/c7c77162-047d-465f-a30b-6a99393d202e)
-
-Conexión con el servidor:
-
-
-![conexionservidor](https://github.com/user-attachments/assets/fee40777-3c10-414a-8f53-dd306611125b)
-
-CMD → Windows → Cliente
-
-Conexión Servidor:
-
-
-![ns1](https://github.com/user-attachments/assets/bec4c1c2-35c6-49ed-80a6-9d8cebb2951d)
-
-Conexión Sub_Dominio:
-
-
-![ns2](https://github.com/user-attachments/assets/f341b82d-7685-4c9c-8624-3da3c463e487)
