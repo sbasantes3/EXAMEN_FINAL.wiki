@@ -1,6 +1,6 @@
 **Objetivo General**
 
-Implementar y administrar un servidor en CentOS Stream 9 que integre servicios básicos como DNS, Apache y un servidor de correo, asegurando su correcta configuración y funcionalidad en un entorno de red local.
+Implementar y configurar un servidor en CentOS que proporcione servicios básicos de red, incluyendo DNS y servidor de correo, garantizando su funcionamiento mediante pruebas de acceso, envío y recepción de correos, administración remota y documentación del proceso.
 
 **Objetivos Específicos**
 
