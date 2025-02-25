@@ -16,8 +16,8 @@ Instalamos y configuramos una máquina virtual con CentOS para simular un servid
 
 Verificamos la conectividad de red y asignamos una dirección IP estática al servidor.
 
+![ipestatica](https://github.com/user-attachments/assets/e9348ab0-c7c0-4728-be5e-f503e4e6fb87)
 
-![ipservidor](https://github.com/user-attachments/assets/f8873163-8591-4fc9-bed8-2fdb090a0c0f)
 
 
 **2. Implementación del Servicio DNS.**
@@ -48,8 +48,8 @@ Modificando las siguientes líneas para permitir consultas de red local:
 
 Asignando ip´s.
 
+![2do](https://github.com/user-attachments/assets/26342048-6b58-48fe-95cf-ebf9899c77e3)
 
-![named-conf](https://github.com/user-attachments/assets/d0a3b5a0-be82-4abc-8603-8e15e005110a)
 
 * Crear el archivo de Dominio
 
@@ -60,8 +60,17 @@ Asignando ip´s.
 Y asignar ip´s para subdominios:
 
 
+![1ero](https://github.com/user-attachments/assets/bdb5d638-f156-4504-adbe-ba12d4f0b93e)
 
-![config-1](https://github.com/user-attachments/assets/3e593500-c946-47c1-b503-0d596717cfda)
+![22](https://github.com/user-attachments/assets/78324e19-e07a-4e5b-9271-84d75361da81)
+
+
+Editar el archivo /var/named/db.20.168.192:
+
+
+![3ero](https://github.com/user-attachments/assets/be55b985-fdea-4279-b263-f9e952541685)
+
+
 
 * Asignar permisos correctos:
 
@@ -83,19 +92,21 @@ Y asignar ip´s para subdominios:
 
 * Probar la configuración:
 
-En el servidor:
+En el Servidor:
 
+![enservidor](https://github.com/user-attachments/assets/701c6484-8f5f-4e1f-9088-613278e45d32)
 
-![dig1](https://github.com/user-attachments/assets/156acfaa-c2e4-4f58-9390-fd6137742529)
+Subdominio:
 
-![dig2](https://github.com/user-attachments/assets/ccdee3b6-0a73-44a0-ad0d-9c6653e07b1f)
+![SUBBB](https://github.com/user-attachments/assets/8d35b590-09a7-407f-957e-1e8cad431a72)
+
 
 WINDOWS → CLIENTE
 
 Otro dispositivo dentro de la misma RED:
 
 
-![mismared](https://github.com/user-attachments/assets/18a19bd0-2160-42f2-99f3-61af3188fbf9)
+![mred](https://github.com/user-attachments/assets/c7c77162-047d-465f-a30b-6a99393d202e)
 
 Conexión con el servidor:
 
