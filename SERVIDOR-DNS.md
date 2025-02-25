@@ -1,4 +1,12 @@
+### SERVIDOR DNS
 
+**OBJETIVOS:**
+
+Configuración del servicio DNS es establecer un sistema de resolución de nombres de dominio en un entorno local, permitiendo la conversión de nombres de dominio en direcciones IP. Esto facilita la comunicación entre los dispositivos de la red y garantiza el acceso eficiente a servicios como páginas web y correo electrónico.
+
+**INTRODUCCIÓN:**
+
+El examen práctico incluye la configuración de un servicio DNS en CentOS para un dominio local. Se debe asegurar su correcto funcionamiento y permitir que una página web alojada en Apache utilice el DNS para la resolución de nombres.
 
 **DESARROLLO:**
 
