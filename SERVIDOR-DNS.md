@@ -1,10 +1,4 @@
-### SERVIDOR DNS
 
-**INTRODUCCIÓN:**
-
-El examen práctico está basado en la configuración e implementación de servicios en un entorno realista. En esta evaluación, trabajaremos en parejas para desplegar y administrar un servidor en CentOS, donde configuraremos un servicio DNS para un dominio local, asegurándonos de que funcione correctamente con una página web mediante Apache.  
-
-Además, implementaremos un servidor de correo electrónico, realizando pruebas de envío y recepción entre clientes, incluyendo la creación de nuevas cuentas y el acceso desde dispositivos móviles. También administraremos el servidor de forma remota utilizando SSH a través de herramientas como MobaXterm. Este examen nos permitirá consolidar nuestras habilidades en administración de servidores y en la implementación de soluciones tecnológicas aplicables a un entorno profesional.
 
 **DESARROLLO:**
 
