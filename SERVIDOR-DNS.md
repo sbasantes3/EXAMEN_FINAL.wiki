@@ -37,8 +37,70 @@ Instalamos y configuramos un servidor DNS para resolver un dominio local.
 
 * Habilitar y arrancar el servicio:
 
+`sudo systemctl start named`
 
-`sudo systemctl enable --now named`
+`sudo systemctl enable named`
+
+`sudo systemctl restart named`
+
+`sudo systemctl status named`
+
+* Configurar el firewall de la máquina virtual para permitir el tráfico del servidor DNS:
+
+`sudo firewall-cmd --add-service=dns --permanent`
+
+`sudo firewall-cmd --reload`
+
+* Editar el archivo /etc/sysconfig/network-scripts/ifcfg-enp0s3:
+
+`sudo nano /etc/sysconfig/network-scripts/ifcfg-enp0s3`
+
+* Contenido que debería tener el archivo /etc/sysconfig/network-scripts/ifcfg-enp0s3:
+
+`TYPE=Ethernet`
+
+`BOOTPROTO=none`
+
+`NAME=enp0s3`
+
+`DEVICE=enp0s3`
+
+`ONBOOT=yes`
+
+`IPADDR=192.168.18.83`
+
+`PREFIX=24`
+
+`GATEWAY=192.168.18.1`
+
+`DNS1=192.168.18.83`
+
+`DNS2=8.8.8.8`
+
+`DOMAIN=sistemasnida.es`
+
+* Después de haber editado el editado el archivo, ejecutar el siguiente comando:
+
+`sudo systemctl restart NetworkManager`
+
+* Editar el archivo /etc/NetworkManager/NetworkManager.conf:
+
+`sudo nano /etc/NetworkManager/NetworkManager.conf`
+
+Contenido que debería tener el archivo:
+
+`[main]`
+
+`dns=none`
+
+* Después de haber editado el editado el archivo, ejecutar el siguiente comando:
+
+`sudo systemctl restart NetworkManager`
+
+* Editar el archivo /etc/resolv.conf:
+
+`sudo nano /etc/resolv.conf`
+
 
  * Configurar BIND:
 
