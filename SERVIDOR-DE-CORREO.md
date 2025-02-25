@@ -9,15 +9,31 @@ En este informe se detalla la implementación y configuración de un servidor de
 
 **DESARROLLO:**
 
-* Configurar múltiples cuentas de usuario en **CentOS Stream 9** para la implementación del servicio de correo electrónico:
-
-`sudo adduser nombre_usuario`
-
-`sudo passwd nombre_usuario`
-
 * Instalar todos los paquetes para el servidor Postfix:
 
 `sudo dnf install postfix`
+
+* Dentro del directorio /etc/postfix/
+
+Haremos una copia del archivo de configuración
+
+`cd /etc/postfix/  → sudo cp main.cf main.cf.COPIA`
+
+* Ahora configuramos el archivo de postfix manualmente:
+`sudo nano /etc/postfix/main.cf`
+
+
+Añadir y editar las siguientes líneas:
+
+`myhostname= ns1.finalso.com`
+
+`mydomain= finalso.com`
+
+
+
+
+
+
 
 * Iniciar, habilitar inicio automático, reiniciar y ver el estado del servidor Postfix:
 
