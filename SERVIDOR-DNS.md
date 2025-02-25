@@ -45,13 +45,13 @@ Instalamos y configuramos un servidor DNS para resolver un dominio local.
 
 `sudo systemctl status named`
 
-* Configurar el firewall de la máquina virtual para permitir el tráfico del servidor DNS:
+**3. Configurar el firewall de la máquina virtual para permitir el tráfico del servidor DNS:**
 
 `sudo firewall-cmd --add-service=dns --permanent`
 
 `sudo firewall-cmd --reload`
 
-* Editar el archivo /etc/sysconfig/network-scripts/ifcfg-enp0s3:
+**4. Editar el archivo /etc/sysconfig/network-scripts/ifcfg-enp0s3:**
 
 `sudo nano /etc/sysconfig/network-scripts/ifcfg-enp0s3`
 
@@ -64,7 +64,7 @@ Instalamos y configuramos un servidor DNS para resolver un dominio local.
 
 `sudo systemctl restart NetworkManager`
 
-* Editar el archivo /etc/NetworkManager/NetworkManager.conf:
+**5. Editar el archivo /etc/NetworkManager/NetworkManager.conf:**
 
 `sudo nano /etc/NetworkManager/NetworkManager.conf`
 
@@ -78,7 +78,7 @@ Instalamos y configuramos un servidor DNS para resolver un dominio local.
 
 `sudo systemctl restart NetworkManager`
 
-* Editar el archivo /etc/resolv.conf:
+**6. Editar el archivo /etc/resolv.conf:**
 
 `sudo nano /etc/resolv.conf`
 
@@ -88,7 +88,7 @@ Instalamos y configuramos un servidor DNS para resolver un dominio local.
 
 `sudo systemctl restart NetworkManager`
 
-* Editar el archivo /etc/nsswitch.conf:
+**7. Editar el archivo /etc/nsswitch.conf:**
 
 `sudo nano /etc/nsswitch.conf`
 
@@ -101,7 +101,7 @@ Contenido que debería tener el archivo:
 `sudo systemctl restart NetworkManager`
 
 
-* Editar el archivo principal de configuración:
+**8. Editar el archivo principal de configuración:**
 
 `sudo nano /etc/named.conf`
 
@@ -113,32 +113,16 @@ Contenido que debería tener el archivo:
 ![2do](https://github.com/user-attachments/assets/26342048-6b58-48fe-95cf-ebf9899c77e3)
 
 ![22](https://github.com/user-attachments/assets/78324e19-e07a-4e5b-9271-84d75361da81)
+
+
+* Después de haber editado el editado el archivo /etc/named.conf, ejecutar:
+
+`sudo systemctl restart named`
   
+**9. Crear y editar el archivo /var/named/db.finalso:**
 
-* Crear y editar el archivo /var/named/db.10.168.192:
+sudo nano /var/named/db.finalso.com
 
-
-![3ero](https://github.com/user-attachments/assets/a1fb0636-886c-4e70-bba4-347a583ffbe1)
-
-
-Después de haber editado el editado el archivo /var/named/db.
-
-* Crear el archivo de Dominio
-
-`sudo nano /var/named/es-operativos.com.zone`
-
-* Crear Dominio:
-
-Y asignar ip´s para subdominios:
-
-
-![1ero](https://github.com/user-attachments/assets/bdb5d638-f156-4504-adbe-ba12d4f0b93e)
-
-
-* Crear el archivo y editar el archivo /var/named/db.sistemasnida.es:
-
-
-`sudo nano /var/named/db.sistemasnida.es`
 
 * Contenido que debería tener el archivo:
 
@@ -146,26 +130,68 @@ Y asignar ip´s para subdominios:
 ![arch3](https://github.com/user-attachments/assets/cc957da5-cad5-45c3-b567-cf63fea8fed0)
 
 
-* Después de haber editado el editado el archivo /var/named/db.sistemasnida.es ejecutar:
+* Después de haber editado el editado el archivo /var/named/db.finalso.com, ejecutar:
 
 
 `sudo systemctl restart named`
 
 
-* Editar el archivo /var/named/db.20.168.192:
+**10. Crear el archivo y editar el archivo /var/named/db.20.168.192:**
+
+
+`sudo nano /var/named/db.20.168.192`
+
+
+* Contenido que debería tener el archivo:
+
+
+![arch3](https://github.com/user-attachments/assets/cc957da5-cad5-45c3-b567-cf63fea8fed0)
+
+
+* Después de haber editado el editado el archivo /var/named/db.20.168.192, ejecutar:
 
 
 `sudo systemctl restart named`
 
+Después, de haber hecho todas estas configuraciones nuestro servicio de DNS estará funcionando correctamente.
 
-![3ero](https://github.com/user-attachments/assets/be55b985-fdea-4279-b263-f9e952541685)
+**10.Para probar la funcionalidad del servidor BIND9 haremos las siguientes pruebas de funcionalidad:**
 
-
-* Después de haber editado el editado el archivo /var/named/db.20.168.192 ejecutar:
-
-
-`sudo systemctl restart named`
+* Ver el estado del servidor BIND9:
 
 
+![estado](https://github.com/user-attachments/assets/263bd4b5-60a4-419f-a43e-2614a08fdaab)
 
+* Prueba en el mismo SERVIDOR:
+
+![enservidor](https://github.com/user-attachments/assets/c61f59f1-2b15-4c34-9b86-858bda98c0ae)
+
+
+* Prueba en el mismo servidor con el SUBDOMINIO:
+
+![servidorsubdominio](https://github.com/user-attachments/assets/d5fa55d1-355e-427b-a48b-7720a2c00417)
+
+WINDOWS → CLIENTE
+
+* Otro dispositivo dentro de la misma RED:
+
+
+![OTRORED](https://github.com/user-attachments/assets/65d26ed2-ddc5-4a18-ad6b-3ac254d85310)
+
+Conexión con el servidor:
+
+
+![PINGSERVIDOR](https://github.com/user-attachments/assets/4c8c6a58-f525-4ce1-9cfe-c85b79750221)
+
+CMD → Windows → Cliente
+
+* Conexión Servidor:
+
+
+![NS](https://github.com/user-attachments/assets/a1cb1949-7771-4d47-a9f1-b110b52e8929)
+
+
+* Conexión SubDominio:
+
+![sub](https://github.com/user-attachments/assets/0f350d67-377b-454a-89df-567c0a4e414a)
 
