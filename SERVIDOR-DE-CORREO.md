@@ -231,34 +231,34 @@ Abrir archivo:
 
 **CONFIGURACIÓN PARA LA INTERFAZ DE THUNDERBIRD**
 
-* Instalamos para el Cliente de Windows
+* Instalamos para el Cliente
 
-https://www.thunderbird.net/
+`sudo dnf install thunderbird -y `
+ABRIR:
 
-y realizamos la instalación como cualquier otro programa.
-
+ `thunderbird`
 
 * Añadimos nuestras credenciales + Continuar:
 
 
-![CONFIG](https://github.com/user-attachments/assets/545b01c2-a819-4568-b79e-e726d1f769b7)
+![CREDE](https://github.com/user-attachments/assets/454d2afc-565c-4027-aae2-e700100476c9)
 
-Añadimos la otra cuenta de correo.
+* Añadimos la cuenta de correo:
 
-![CUENTA](https://github.com/user-attachments/assets/f0764fb1-efc7-4344-8090-c0f2a14d9257)
+![cuentacorreo](https://github.com/user-attachments/assets/0a21681e-f927-45e8-9ff5-ba0743fdc2fb)
 
-Y tendremos los dos correos agregados:
+Una vez agregados, enviaremos correos de pruebas con los apellidos:
 
-![agregados](https://github.com/user-attachments/assets/930a7f6a-a7a2-44d8-8df3-82d16219d03a)
-
-**CONFIRMACIÓN DE CORREOS**
-
-Redactaremos un nuevo correo desde el usuario compras, y lo enviaremos al usuario ventas:
+![pru1](https://github.com/user-attachments/assets/ebae1165-34e5-4830-82ff-0e9de92ccf75)
 
 
-![thunder](https://github.com/user-attachments/assets/a193e7e1-a874-43ba-8d6e-53e41ef70fe6)
+![pru2](https://github.com/user-attachments/assets/084adb04-c634-4ddc-aa80-375c07d2cf12)
 
 
+![pru3](https://github.com/user-attachments/assets/fc6413b2-689f-4e37-b603-e959147a2aad)
+
+
+![pru4](https://github.com/user-attachments/assets/6577cf33-5cff-47dc-8279-fc547b5c6725)
 
 
 
