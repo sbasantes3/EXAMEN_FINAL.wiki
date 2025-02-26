@@ -10,7 +10,7 @@ Implementar y configurar un servidor en CentOS que proporcione servicios básico
 
 * Desplegar un servidor de correo utilizando Postfix y Dovecot, permitiendo la creación de cuentas y la comunicación entre clientes.
 
-*Administrar el servidor de forma remota mediante SSH, utilizando herramientas como MobaXterm.
+* Administrar el servidor de forma remota mediante SSH, utilizando herramientas como MobaXterm.
 
 * Documentar el proceso de configuración y evidenciar los pasos realizados mediante GitHub e infografías.
 
